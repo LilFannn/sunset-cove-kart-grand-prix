@@ -55,6 +55,19 @@ function drawMinimap(G, ctx, x, y, w, h) {
   ctx.strokeStyle = "#3d4a63";
   ctx.lineWidth = 30;
   ctx.stroke();
+  // Shortcut chute + item rows on the minimap.
+  const sc = G.track.shortcut;
+  ctx.strokeStyle = "#d29a55";
+  ctx.lineWidth = 20;
+  ctx.setLineDash([36, 26]);
+  ctx.beginPath(); ctx.moveTo(sc.ax, sc.ay); ctx.lineTo(sc.bx, sc.by); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#ffb03a";
+  for (const row of G.track.itemRows) {
+    const p = G.track.samples.reduce((a, b) =>
+      Math.abs(b.s - row.s) < Math.abs(a.s - row.s) ? b : a);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 22, 0, Math.PI * 2); ctx.fill();
+  }
   // Start tick.
   const st = G.track.samples.reduce((a, b) =>
     Math.abs(b.s - G.track.startS) < Math.abs(a.s - G.track.startS) ? b : a);
@@ -291,7 +304,7 @@ export function drawTitle(G, ctx) {
     drawKart(ctx, ghost, G.time, { scale: 1.25, nameTag: true });
   });
 
-  panel(ctx, 330, 428, 620, 118, 18, "rgba(16,22,38,0.78)");
+  panel(ctx, 282, 428, 716, 118, 18, "rgba(16,22,38,0.78)");
   text(ctx, "Drive  ↑↓←→ / WASD      Drift  SHIFT (hold in corners, release to boost)", VIEW_W / 2, 458, 20, "#ffffff", "center", 800);
   text(ctx, "Item  E      Pause  P      Restart  R      Mute  M", VIEW_W / 2, 492, 20, "#ffffff", "center", 800);
   text(ctx, "Grab ? boxes: Turbo Star · Comet · Bubble Shield · Banana Peel", VIEW_W / 2, 524, 19, "#ffd98a", "center", 700);

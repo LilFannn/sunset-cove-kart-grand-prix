@@ -122,6 +122,45 @@ function drawShortcut(G, ctx) {
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  // Signage so the chute reads as a deliberate shortcut, not a dirt patch.
+  const ang = Math.atan2(sc.by - sc.ay, sc.bx - sc.ax);
+  const signX = sc.ax - Math.cos(ang) * 26 - Math.sin(ang) * 74;
+  const signY = sc.ay - Math.sin(ang) * 26 + Math.cos(ang) * 74;
+  ctx.save();
+  ctx.translate(signX, signY);
+  ctx.rotate(ang);
+  ctx.fillStyle = "#7a4a21";
+  ctx.fillRect(-4, -4, 8, 30);
+  ctx.fillStyle = "#173a5e";
+  roundRect(ctx, -58, -46, 116, 42, 9);
+  ctx.fill();
+  ctx.strokeStyle = "#ffd23f";
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd23f";
+  ctx.font = "900 19px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("SHORTCUT >>", 0, -24);
+  ctx.restore();
+  // Chevron boards along the chute edges.
+  for (const t of [0.18, 0.5, 0.82]) {
+    const cx = sc.ax + (sc.bx - sc.ax) * t;
+    const cy = sc.ay + (sc.by - sc.ay) * t;
+    ctx.save();
+    ctx.translate(cx - Math.sin(ang) * (sc.width / 2 + 16), cy + Math.cos(ang) * (sc.width / 2 + 16));
+    ctx.rotate(ang);
+    ctx.fillStyle = "#d93b3b";
+    roundRect(ctx, -20, -13, 40, 26, 5);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    for (const ox of [-9, 3]) {
+      ctx.beginPath();
+      ctx.moveTo(ox, -8); ctx.lineTo(ox + 9, 0); ctx.lineTo(ox, 8); ctx.lineTo(ox + 4, 0);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
 }
 
 function drawAsphalt(G, ctx) {
@@ -223,7 +262,7 @@ function drawGantry(G, ctx) {
   }
   // Name board in the middle.
   ctx.fillStyle = "#173a5e";
-  roundRect(ctx, -30, -150, 60, 300, 10);
+  roundRect(ctx, -30, -108, 60, 216, 10);
   ctx.fill();
   ctx.strokeStyle = "#ffd23f";
   ctx.lineWidth = 4;

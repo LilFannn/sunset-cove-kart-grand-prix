@@ -38,9 +38,9 @@ export function stageShot(G, name) {
     G.raceTime = 0;
     G.standings = updatePositions(G.karts);
     const start = pointAt(track, track.startS, 0);
-    G.camera.x = start.x + 210;
-    G.camera.y = start.y - 150;
-    G.camera.zoom = 0.60;
+    G.camera.x = start.x + 150;
+    G.camera.y = start.y - 118;
+    G.camera.zoom = 0.68;
     return;
   }
 
@@ -57,7 +57,7 @@ export function stageShot(G, name) {
       { rel: base - 60, lat: -52, speed: 384 },
       { rel: base - 420, lat: 8, speed: 372 },
       { rel: base - 560, lat: -24, speed: 366 },
-      { rel: base - 700, lat: 42, speed: 358 },
+      { rel: base - 610, lat: 18, speed: 358 },
     ];
     // spots are ordered by kart index; make kart 1 the leader.
     const order = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -83,19 +83,19 @@ export function stageShot(G, name) {
       angle: leader.angle, speed: 560, owner: 0, target: leader, life: 4, trailT: 0,
     });
     G.peels.push({
-      x: player.x - Math.cos(player.angle) * 120,
-      y: player.y - Math.sin(player.angle) * 120,
+      x: player.x - Math.cos(player.angle) * 105 - Math.sin(player.angle) * 34,
+      y: player.y - Math.sin(player.angle) * 105 + Math.cos(player.angle) * 34,
       owner: 2, age: 2, armT: 0,
     });
     // Drift sparks + boost trail particles.
-    for (let i = 0; i < 46; i++) {
-      const back = 18 + G.rng() * 90;
+    for (let i = 0; i < 80; i++) {
+      const back = 16 + G.rng() * 130;
       G.particles.push({
         x: player.x - Math.cos(player.angle) * back + (G.rng() - 0.5) * 34,
         y: player.y - Math.sin(player.angle) * back + (G.rng() - 0.5) * 34,
         vx: -Math.cos(player.angle) * 120, vy: -Math.sin(player.angle) * 120,
         life: 0.3 + G.rng() * 0.25, maxLife: 0.55,
-        size: 4, color: i % 3 === 0 ? "#ffd23f" : "#ffb03a", kind: "spark",
+        size: 5, color: i % 3 === 0 ? "#ffd23f" : "#ffb03a", kind: "spark",
       });
     }
     G.phase = "race";
@@ -117,6 +117,7 @@ export function stageShot(G, name) {
       k.finishTime = times[i];
       k.displayTime = times[i];
       k.position = i + 1;
+      k.lap = 3;
       return k;
     });
     G.karts[0].bestLap = 16.9;
